@@ -1,4 +1,12 @@
-AI SLOP
+# THE ASCENSION — Chapter I: Echoes of the Forgotten (0.2.0 — Living World)
+Playable prototype, vanilla HTML/CSS/JavaScript, original layered procedural 2D Canvas graphics and synthesized ambient/battle sounds. No dependency, payment, account, or external service.
+
+## Install on iPhone (GitHub Pages)
+1. Export your old FIELD READY JSON backup first. Recommended: keep its repository as-is and create a NEW public GitHub repository named `the-ascension`.
+2. Extract the ZIP in Files. Upload all files at repository root (not the ZIP or parent folder).
+3. Settings > Pages > Deploy from a branch > main > / (root) > Save.
+4. Open the published URL from GitHub Pages in Safari. Share > Add to Home Screen; enable Open as Web App if available.
+5. Open once online for the service worker to cache the app. Test offline and local save. Save > Export regularly.
 
 ## Play
 Create a named character. Explore village, walk/auto walk, talk to the NPC when discovered, travel to forest (30 seconds). Fight the wolf via Combat, collect materials, buy/repair equipment. Three wolf wins unlock automated farming. Training starts in light adaptation; record only actual activity. 70% attribute XP automatic, 30% reserved and mastery-gated. Physical attributes are fiction, not clinical measurements. Health assessment recommended before strength training; rest safely without penalty. Boss requires physical attributes and an offering; failure consumes resources and returns to village. Combat pauses when hidden; interrupted encounters are treated as retreat. Offline travel/gathering are timestamp-based; max 30 min per expedition. No physical XP offline.
@@ -7,4 +15,16 @@ Create a named character. Explore village, walk/auto walk, talk to the NPC when 
 Separate key `ascension-save-v1`. If a legacy `field-ready-v1` save exists on the same origin, archive it without awarding RPG stats; otherwise import old JSON via settings to archive. Backups are local; no cloud sync. Never publish your private save or photos in the public repository.
 
 ## Current scope / limitations
-Two playable areas, three enemies (including one boss), 14 item types, 8 skill nodes including hidden node, one unlockable class, simple NPC event, original procedural visuals (stylized, not final painterly assets), synthesized combat sounds, limited training adaptation, no photo gallery or full world simulation yet. No iOS device test. Browser testing in an injected HTML page does not prove real-origin persistence or service worker behavior. No full production release yet. The separate single-file preview is not the PWA package.
+Two playable areas, three enemies (including one boss), 14 item types, 8 skill nodes including hidden node, one unlockable class, simple NPC event, original shaded and textured procedural visuals (still stylized, not final hand-painted assets), synthesized soundscape and combat sounds, limited training adaptation, no photo gallery or full world simulation yet. No iOS device test. Browser testing in an injected HTML page does not prove real-origin persistence or service worker behavior. No full production release yet. The separate single-file preview is not the PWA package.
+
+## Upgrade from 0.1.0
+Export a JSON backup before changing files. If you already installed The Ascension, upload and replace every file from this package in the SAME GitHub repository (same URL), not the older FIELD READY repository. Save schema version and key remain `ascension-save-v1`. After deployment, open online, close/reopen the Home Screen web app if old visuals remain; verify Settings shows 0.2.0. Do not clear site data unless you have exported and verified a backup. If the save does not appear, import the JSON backup.
+
+## Version 0.2 changes
+- Cached multi-layer backgrounds, parallax, detail textures, fog, rain and time-dependent lighting.
+- Articulated human animation, equipment-dependent armor/weapon/shield visuals, updated wolf and boss figures.
+- Animated sword trails, sparks, dodge afterimage, guard, telegraph and healing effects.
+- Original synthesized ambient audio, footsteps, attacks, guard, healing and victory cues; starts after touch/click. Sound toggle preserved.
+- Illustrated inventory item icons; aged interface styling. Reduced-motion preference supported for decorative animation.
+- Existing content, stat equations, training, allocation, combat outcomes, requirements, rewards and save schema retained. No additional monsters or zones yet.
+- Chromium test with injected HTML and simulated storage: creation, wolf victory, training XP claim, serialized state, navigation and canvas output. No runtime errors in those paths. Browser navigation to test origin blocked by environment; real service worker, local storage persistence on iOS, audio on actual iPhone and full long-term balancing unverified.
