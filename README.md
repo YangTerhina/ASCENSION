@@ -1,3 +1,26 @@
+# THE ASCENSION v1.0.0 — Chapter I Complete (release candidate)
+Single-player, local-first dark fantasy incremental RPG and real-life training PWA.
+
+## Upgrade from v0.7.0
+- Export game save via Settings and export your photo backup separately through Training → Gallery.
+- Upload all ten files from this ZIP into the **same** GitHub Pages repository root, replacing previous files. Do not upload private save or photo backups.
+- Open the site online after deployment; close and reopen the Home Screen app if it shows cached content. Confirm 1.0.0 in Settings. Do not clear website data unless backups are secured.
+- Same save key `ascension-save-v1`; same separate photo DB `ascension-private-photos-v1`. Export/import remains JSON. Version 1.0 saves may not be safe to downgrade after new story completion or new settings.
+
+## What's new
+- Original procedural 2D renderer: baked terrain textures, new atmosphere and light effects, regional particles, armour rivets and shoulder plates, animated cloth, differentiated frost/mire wolves and crowned/undead enemies. Still stylized rather than professional semi-realistic painted sprites; regional enemies continue to reuse rigs.
+- UI: updated dark medieval panels, story progress card, contrast and focus states, 44px minimum button height, 16px form text, mobile safe area spacing; reduced-motion support.
+- Graphics setting Auto (840×390), High (1100×510), Low (600×278); low caps drawing around 18 FPS and omits some effects. Combat remains separate from visual frame rate. Portrait redraw throttled; scenic cache limited to four entries.
+- Original sparse synthesized score, separate music toggle, regional ambience pitches and filters. No external media or music assets. Audio requires a user interaction.
+- Five connected story milestones, final covenant and one-time Keeper of the Covenant title / 120 Gold reward. Story follows the existing boss gates. No physical XP awarded from it. Endgame remains open for training and farming.
+- Economy: adjusted gear sale multiplier to .45 + .07 × rarity index + .025 × upgrade, with 3G enchant bonus. First victory against each boss still gives 2SP; repeated boss wins give 1SP at each fifth victory (not every kill). Existing SP retained. Regional gathering adds one local material per five minutes, in addition to normal herbs and gold. Existing wolf farm retained. Incoming enemy damage before guard/dodge/parry has a minimum of 12% of raw strike rounded up, preserving a reason to use active defense at high armour.
+- Save integrity: validates structure and numeric ranges; previous valid save kept under `ascension-save-v1-last-good`; on invalid primary it attempts local backup recovery and preserves damaged raw save under `ascension-save-v1-recovery`. If neither is valid, writes are blocked until valid import or explicit reset. Settings offers restore and recovery export. Local backups are not a replacement for exported backups; browser deletion or quota limits can still lose data.
+- Versioned PWA asset cache limited to the app scope; offline shell fallback. Not verified on physical iOS. Preview HTML is a separate desktop smoke-test file and omits service worker.
+
+## Regression evidence
+Chromium at 390×844 using simulated localStorage and simulated photo store: v0.7 save migration; XP 70:30 and duplicate-claim protection; 37 catalogue entries; mastery and progression; timer/guide; calendar and records; image compression/compare/export/import/delete; recovery no XP; equipment buy/equip/temper/enchant; combat reward processing (forced victory); phase II/III and defeat; regional offline gather no double credit; final story reward one-time; valid backup fallback and refusal to overwrite damaged save without backup. Node syntax checks for game.js, art.js and sw.js. No runtime errors in these specific scenarios. Not a full end-to-end playthrough or exhaustive balance verification. Real iPhone, persistent IndexedDB, service worker offline installation and audio playback remain unverified.
+
+## Previous release notes and training documentation (v0.7.0)
 # THE ASCENSION v0.7.0 — Real-Life Transformation
 Chapter I: Echoes of the Forgotten. Incremental dark fantasy RPG / training PWA.
 
