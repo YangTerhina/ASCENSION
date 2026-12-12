@@ -1,4 +1,4 @@
-# THE ASCENSION — Chapter I: Echoes of the Forgotten (0.2.0 — Living World)
+# THE ASCENSION — Chapter I: Echoes of the Forgotten (0.3.0 — Advanced Combat)
 Playable prototype, vanilla HTML/CSS/JavaScript, original layered procedural 2D Canvas graphics and synthesized ambient/battle sounds. No dependency, payment, account, or external service.
 
 ## Install on iPhone (GitHub Pages)
@@ -17,8 +17,8 @@ Separate key `ascension-save-v1`. If a legacy `field-ready-v1` save exists on th
 ## Current scope / limitations
 Two playable areas, three enemies (including one boss), 14 item types, 8 skill nodes including hidden node, one unlockable class, simple NPC event, original shaded and textured procedural visuals (still stylized, not final hand-painted assets), synthesized soundscape and combat sounds, limited training adaptation, no photo gallery or full world simulation yet. No iOS device test. Browser testing in an injected HTML page does not prove real-origin persistence or service worker behavior. No full production release yet. The separate single-file preview is not the PWA package.
 
-## Upgrade from 0.1.0
-Export a JSON backup before changing files. If you already installed The Ascension, upload and replace every file from this package in the SAME GitHub repository (same URL), not the older FIELD READY repository. Save schema version and key remain `ascension-save-v1`. After deployment, open online, close/reopen the Home Screen web app if old visuals remain; verify Settings shows 0.2.0. Do not clear site data unless you have exported and verified a backup. If the save does not appear, import the JSON backup.
+## Upgrade from 0.1.0 / 0.2.0
+Export a JSON backup before changing files. If you already installed The Ascension, upload and replace every file from this package in the SAME GitHub repository (same URL), not the older FIELD READY repository. Save schema version and key remain `ascension-save-v1`. After deployment, open online, close/reopen the Home Screen web app if old visuals remain; verify Settings shows 0.3.0. Do not clear site data unless you have exported and verified a backup. If the save does not appear, import the JSON backup.
 
 ## Version 0.2 changes
 - Cached multi-layer backgrounds, parallax, detail textures, fog, rain and time-dependent lighting.
@@ -28,3 +28,20 @@ Export a JSON backup before changing files. If you already installed The Ascensi
 - Illustrated inventory item icons; aged interface styling. Reduced-motion preference supported for decorative animation.
 - Existing content, stat equations, training, allocation, combat outcomes, requirements, rewards and save schema retained. No additional monsters or zones yet.
 - Chromium test with injected HTML and simulated storage: creation, wolf victory, training XP claim, serialized state, navigation and canvas output. No runtime errors in those paths. Browser navigation to test origin blocked by environment; real service worker, local storage persistence on iOS, audio on actual iPhone and full long-term balancing unverified.
+
+## Advanced combat (0.3.0)
+- Three encounter-specific attack sequences, wind-up HUD, parryable vs dodge/guard attacks.
+- Manual parry: 8 stamina, 0.65s window (0.85s with Iron Guard), 2.4s cooldown in game time. Successful parry counters with a guaranteed critical.
+- Critical strikes, poise/stagger openings, bleed/poison damage over time, curse reducing attack, and temporary player stagger. All are fictional game states.
+- Rootbound phases at 60% and 25% HP, escalating patterns; wolf susceptible to bleed, revenant armored.
+- Synthesized effects and Canvas animation; no external dependencies.
+- Same save key/schema, stat gates, rewards, training and offline progression. Back up before replacing files.
+- Browser checks: normal wolf victory, training reward, controlled parry/counter/stagger, boss gate and offering, phases, poison/curse, defeat and save validation. Chromium with simulated storage; iOS, live service-worker installation, audio playback and long-term balance still unverified.
+
+## Version 0.3 changes
+- Rule-based enemy AI: distinct telegraphed attack patterns for wolf, revenant and Rootbound. Revenant has armor mitigation; boss changes behavior across three phases at 60% and 25% HP.
+- Timed parry (0.65 game seconds, 0.85 with Iron Guard), stamina cost and cooldown; successful parry counters critically. Some attacks cannot be parried but can be dodged or guarded.
+- Critical hits, stagger meter, enemy openings, player stagger, bleed, poison, curse and status timers. Status effects are game-only and cleared at encounter end.
+- Expanded HUD, action cooldowns, directional warning cues, impact effects and original synthesized sounds. Basic attack and auto-potion remain available; boss fights are not fully automated.
+- Same save schema, stat gates, rewards, training 70:30, offline resource rules, and existing content. Combat damage and defense timings were deliberately retuned. Back up your save before updating.
+- Chromium injected-page tests: normal wolf victory, creation, training 70:30, parry and critical counter, stagger, boss requirements and offering consumption, three phases, poison and curse, defeat and save validation, navigation. Targeted tests use simulated state to reach the boss. Real iOS, audio playback quality, service worker caching, and long-term balance still require device testing.
